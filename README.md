@@ -1,18 +1,19 @@
 [![CodeGuide](/codeguide-backdrop.svg)](https://codeguide.dev)
 
-# CodeGuide Starter Kit
+# AI-Lite-ERP
 
-A modern web application starter template built with Next.js 15, featuring authentication, database integration, AI capabilities, and dark mode support.
+A lightweight, AI-powered Enterprise Resource Planning (ERP) system designed for Small and Medium-sized Enterprises (SMEs). Built with Next.js 15, featuring multi-tenant architecture, QRIS payment integration, and intelligent automation through Google Gemini AI.
 
 ## Tech Stack
 
 - **Framework:** [Next.js 15](https://nextjs.org/) (App Router)
 - **Language:** TypeScript
-- **Authentication:** [Clerk](https://clerk.com/)
-- **Database:** [Supabase](https://supabase.com/)
+- **Authentication:** [Clerk](https://clerk.com/) - User management & SSO
+- **Database:** [Supabase](https://supabase.com/) - PostgreSQL with RLS
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
 - **UI Components:** [shadcn/ui](https://ui.shadcn.com/)
-- **AI Integration:** [Vercel AI SDK](https://sdk.vercel.ai/)
+- **AI Integration:** [Google Gemini 2.5](https://ai.google.dev/) - Chat & Document Processing
+- **Payments:** [Midtrans/Xendit](https://midtrans.com/) - QRIS integration
 - **Theme System:** [next-themes](https://github.com/pacocoursey/next-themes)
 
 ## Prerequisites
@@ -21,166 +22,215 @@ Before you begin, ensure you have the following:
 - Node.js 18+ installed
 - A [Clerk](https://clerk.com/) account for authentication
 - A [Supabase](https://supabase.com/) account for database
-- Optional: [OpenAI](https://platform.openai.com/) or [Anthropic](https://console.anthropic.com/) API key for AI features
-- Generated project documents from [CodeGuide](https://codeguide.dev/) for best development experience
+- A [Google Cloud](https://aistudio.google.com/) account for Gemini AI API
+- A payment gateway account ([Midtrans](https://midtrans.com/) or [Xendit](https://xendit.co/))
+- A [Vercel](https://vercel.com/) account for deployment
 
-## Getting Started
+## 🚀 Quick Start
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd codeguide-starter-kit
-   ```
+### 1. Clone & Install
+```bash
+git clone <repository-url>
+cd ai-lite-erp
+npm install
+```
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   # or
-   yarn install
-   # or
-   pnpm install
-   ```
+### 2. Environment Setup
+```bash
+cp .env.example .env.local
+# Fill in your API keys (see Setup Guide)
+```
 
-3. **Environment Variables Setup**
-   - Copy the `.env.example` file to `.env.local`:
-     ```bash
-     cp .env.example .env.local
-     ```
-   - Fill in the environment variables in `.env.local` (see Configuration section below)
+### 3. Database Setup
+```bash
+# Run database migrations via Supabase dashboard or CLI
+# See documentation/SETUP_GUIDE.md for detailed instructions
+```
 
-4. **Start the development server**
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   # or
-   pnpm dev
-   ```
+### 4. Start Development
+```bash
+npm run dev
+# Open http://localhost:3000
+```
 
-5. **Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.**
+For detailed setup instructions, see the [Setup Guide](./documentation/SETUP_GUIDE.md).
 
-The homepage includes a setup dashboard with direct links to configure each service.
+## 📚 Documentation
 
-## Configuration
+### Core Documentation
+- **[Technical Documentation](./documentation/TECHNICAL_DOCUMENTATION.md)** - Complete system architecture and implementation details
+- **[Setup Guide](./documentation/SETUP_GUIDE.md)** - Step-by-step deployment and configuration instructions
+- **[Project Requirements](./documentation/project_requirements_document.md)** - Detailed feature specifications and scope
 
-### Clerk Setup
-1. Go to [Clerk Dashboard](https://dashboard.clerk.com/)
-2. Create a new application
-3. Go to API Keys
-4. Copy the `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` and `CLERK_SECRET_KEY`
+### Module Documentation
+- **[App Flow](./documentation/app_flow_document.md)** - User journey and interaction flows
+- **[Backend Structure](./documentation/backend_structure_document.md)** - Database schema and API design
+- **[Frontend Guidelines](./documentation/frontend_guidelines_document.md)** - UI/UX patterns and component structure
+- **[Security Guidelines](./documentation/security_guideline_document.md)** - Security best practices and implementation
 
-### Supabase Setup
-1. Go to [Supabase Dashboard](https://supabase.com/dashboard)
-2. Create a new project
-3. Go to Authentication → Integrations → Add Clerk (for third-party auth)
-4. Go to Project Settings > API
-5. Copy the `Project URL` as `NEXT_PUBLIC_SUPABASE_URL`
-6. Copy the `anon` public key as `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+## ✨ Features
 
-### AI Integration Setup (Optional)
-1. Go to [OpenAI Platform](https://platform.openai.com/) or [Anthropic Console](https://console.anthropic.com/)
-2. Create an API key
-3. Add to your environment variables
+### 🏢 Multi-Tenant Architecture
+- Secure data isolation between organizations
+- Role-based access control (Owner, Admin, Staff)
+- Automatic organization provisioning on signup
 
-## Environment Variables
+### 📦 Product & Inventory Management
+- Real-time stock tracking with low stock alerts
+- Product categorization and search
+- Bulk import/export capabilities
+- AI-powered inventory forecasting
+
+### 💰 Sales & Invoicing
+- Point-of-Sale (PoS) interface
+- Invoice creation and management
+- QRIS payment integration with real-time confirmation
+- Automated stock updates on sales
+
+### 🤖 AI-Powered Features
+- **AI Copilot**: Natural language business assistant with RAG
+- **Document Processing**: AI-powered receipt and invoice scanning
+- **Business Insights**: Automated financial narratives and analytics
+- **Customer Segmentation**: AI-driven customer analysis
+
+### 💳 Payment Integration
+- QRIS digital payment support
+- Real-time payment status updates
+- Automatic transaction recording
+- Webhook-based payment confirmation
+
+### 🔒 Enterprise Security
+- Row Level Security (RLS) for data isolation
+- JWT-based authentication
+- Webhook signature verification
+- Encrypted data storage and transmission
+
+## 🔧 Configuration
+
+### Environment Variables
 
 Create a `.env.local` file in the root directory with the following variables:
 
 ```env
 # Clerk Authentication
-NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_publishable_key
-CLERK_SECRET_KEY=your_secret_key
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_your_publishable_key
+CLERK_SECRET_KEY=sk_test_your_secret_key
+CLERK_WEBHOOK_SECRET=whsec_your_webhook_secret
 
 # Supabase
-NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
 
-# AI Integration (Optional)
-OPENAI_API_KEY=your_openai_api_key
-ANTHROPIC_API_KEY=your_anthropic_api_key
+# Google Gemini AI
+GEMINI_API_KEY=AIzaSyYourGeminiApiKey
+
+# Payment Gateway (choose one)
+MIDTRANS_SERVER_KEY=Mid-server-your-key
+MIDTRANS_CLIENT_KEY=Mid-client-your-key
+# OR
+XENDIT_SECRET_KEY=xnd_development_your_key
+
+# Application
+NEXT_PUBLIC_APP_URL=http://localhost:3000
 ```
 
-## Features
+For detailed setup instructions for each service, see the [Setup Guide](./documentation/SETUP_GUIDE.md).
 
-- 🔐 Authentication with Clerk (middleware protection)
-- 🗄️ Supabase Database with third-party auth integration
-- 🤖 AI Chat Interface with OpenAI/Anthropic support
-- 🎨 40+ shadcn/ui components (New York style)
-- 🌙 Dark mode with system preference detection
-- 🎯 Built-in setup dashboard with service status
-- 🚀 App Router with Server Components
-- 🔒 Row Level Security examples with Clerk user IDs
-- 📱 Responsive design with TailwindCSS v4
-- 🎨 Custom fonts (Geist Sans, Geist Mono, Parkinsans)
-
-## Project Structure
+## 📁 Project Structure
 
 ```
-codeguide-starter-kit/
+ai-lite-erp/
 ├── src/
 │   ├── app/                    # Next.js app router pages
-│   │   ├── api/chat/          # AI chat API endpoint
+│   │   ├── (dashboard)/       # Protected dashboard routes
+│   │   ├── api/               # API endpoints (products, invoices, AI, etc.)
+│   │   ├── auth/              # Authentication pages
 │   │   ├── globals.css        # Global styles with dark mode
 │   │   ├── layout.tsx         # Root layout with providers
-│   │   └── page.tsx           # Hero + setup dashboard
+│   │   └── page.tsx           # Landing page
 │   ├── components/            # React components
-│   │   ├── ui/                # shadcn/ui components (40+)
-│   │   ├── chat.tsx           # AI chat interface
-│   │   ├── theme-provider.tsx # Theme context
-│   │   └── theme-toggle.tsx   # Dark mode toggle
+│   │   ├── ui/                # shadcn/ui components
+│   │   ├── forms/             # Form components
+│   │   ├── charts/            # Data visualization
+│   │   └── layout/            # Layout components
 │   ├── lib/                   # Utility functions
 │   │   ├── supabase.ts        # Supabase client with Clerk auth
-│   │   ├── user.ts            # User utilities
+│   │   ├── clerk.ts           # Clerk configuration
 │   │   ├── utils.ts           # General utilities
-│   │   └── env-check.ts       # Environment validation
-│   └── middleware.ts          # Clerk route protection
+│   │   └── validations.ts     # Zod schemas
+│   ├── types/                 # TypeScript type definitions
+│   └── hooks/                 # Custom React hooks
 ├── supabase/
-│   └── migrations/            # Database migrations with RLS examples
+│   ├── migrations/            # Database migrations with RLS
+│   ├── functions/             # Edge functions
+│   └── seed.sql               # Seed data
+├── documentation/             # Complete documentation
+│   ├── TECHNICAL_DOCUMENTATION.md
+│   ├── SETUP_GUIDE.md
+│   └── ... (other docs)
 ├── CLAUDE.md                  # AI coding agent documentation
-├── SUPABASE_CLERK_SETUP.md   # Integration setup guide
-└── components.json            # shadcn/ui configuration
+├── components.json            # shadcn/ui configuration
+└── README.md                  # This file
 ```
 
-## Database Integration
+## 🏗️ Architecture
 
-This starter includes modern Clerk + Supabase integration:
+### Multi-Tenant Database Design
+- **Row Level Security (RLS)** ensures complete data isolation between organizations
+- **Role-based access control** with Owner, Admin, and Staff permissions
+- **Automatic organization provisioning** during user signup
 
-- **Third-party auth** (not deprecated JWT templates)
-- **Row Level Security** policies using `auth.jwt() ->> 'sub'` for Clerk user IDs
-- **Example migrations** with various RLS patterns (user-owned, public/private, collaboration)
-- **Server-side client** with automatic Clerk token handling
+### AI Integration Architecture
+- **RAG (Retrieval-Augmented Generation)** for contextual business assistance
+- **Document Processing** with Google Gemini Vision API
+- **Real-time insights** and automated reporting
 
-## AI Coding Agent Integration
+### Payment Processing
+- **QRIS integration** with major Indonesian payment gateways
+- **Webhook-based confirmation** with signature verification
+- **Real-time status updates** via Supabase Realtime
 
-This starter is optimized for AI coding agents:
+## 🚀 Deployment
 
-- **`CLAUDE.md`** - Comprehensive project context and patterns
-- **Setup guides** with detailed integration steps
-- **Example migrations** with RLS policy templates
-- **Clear file structure** and naming conventions
-- **TypeScript integration** with proper type definitions
+### Quick Deploy to Vercel
+```bash
+# Install Vercel CLI
+npm i -g vercel
 
-## Documentation Setup
+# Deploy
+vercel --prod
+```
 
-To implement the generated documentation from CodeGuide:
+### Environment Setup in Production
+1. Add all environment variables to Vercel dashboard
+2. Configure custom domain (optional)
+3. Update webhook URLs in Clerk and payment gateway
+4. Run database migrations in production
 
-1. Create a `documentation` folder in the root directory:
-   ```bash
-   mkdir documentation
-   ```
+For complete deployment instructions, see the [Setup Guide](./documentation/SETUP_GUIDE.md#deployment).
 
-2. Place all generated markdown files from CodeGuide in this directory:
-   ```bash
-   # Example structure
-   documentation/
-   ├── project_requirements_document.md             
-   ├── app_flow_document.md
-   ├── frontend_guideline_document.md
-   └── backend_structure_document.md
-   ```
+## 🤝 Contributing
 
-3. These documentation files will be automatically tracked by git and can be used as a reference for your project's features and implementation details.
+We welcome contributions! Please see our [Contributing Guide](./CONTRIBUTING.md) for details.
 
-## Contributing
+### Development Workflow
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](./LICENSE) file for details.
+
+## 🆘 Support
+
+- **Documentation**: Check the [technical documentation](./documentation/TECHNICAL_DOCUMENTATION.md)
+- **Issues**: [GitHub Issues](https://github.com/your-org/ai-lite-erp/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/your-org/ai-lite-erp/discussions)
+
+---
+
+Built with ❤️ for SMEs to streamline their business operations with AI-powered automation.
